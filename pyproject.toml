@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jp-contract-workflow"
+version = "0.1.0"
+description = "Local-first Japanese contract review and deadline workflow"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "defusedxml>=0.7,<1",
+  "PyMuPDF>=1.24,<2",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+contract-workflow = "contract_workflow.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_workflow"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
